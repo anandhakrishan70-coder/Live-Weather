@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101a3c">
+    <title>Weather Dashboard Pro</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="orb orb-three"></div>
+</div>
+
+<main class="dashboard">
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">🌤️</span>
+            <div>
+                <h1>Weather<span>Pro</span></h1>
+                <p>Live Weather Intelligence</p>
+            </div>
+        </div>
+
+        <div class="top-actions">
+            <button id="themeBtn" class="icon-btn" title="Change theme">☀️</button>
+            <button id="unitBtn" class="unit-btn">°C</button>
+        </div>
+    </header>
+
+    <section class="search-section glass">
+        <div class="search-box">
+            <span>🔍</span>
+            <input
+                id="cityInput"
+                type="text"
+                placeholder="Search city..."
+                autocomplete="off"
+            >
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <button id="locationBtn" class="location-btn">
+            📍 Use My Location
+        </button>
+    </section>
+
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+
+    <section class="main-weather glass" id="weatherCard" hidden>
+
+        <div class="weather-left">
+            <p class="eyebrow">CURRENT WEATHER</p>
+
+            <h2 id="cityName">Chennai, India</h2>
+            <p id="date">Today</p>
+
+            <div class="temperature-row">
+                <span id="weatherIcon" class="main-icon">☀️</span>
+                <h3 id="temperature">--°</h3>
+            </div>
+
+            <p id="condition" class="condition">Clear Sky</p>
+            <p id="highLow">High: --° | Low: --°</p>
+        </div>
+
+        <div class="weather-details">
+            <div class="detail-card">
+                <span>🌡️</span>
+                <div>
+                    <p>Feels Like</p>
+                    <h3 id="feelsLike">--°</h3>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <span>💧</span>
+                <div>
+                    <p>Humidity</p>
+                    <h3 id="humidity">--%</h3>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <span>💨</span>
+                <div>
+                    <p>Wind Speed</p>
+                    <h3 id="wind">-- km/h</h3>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <span>🌞</span>
+                <div>
+                    <p>UV Index</p>
+                    <h3 id="uv">--</h3>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="glass section-card" id="hourlySection" hidden>
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">NEXT 24 HOURS</p>
+                <h2>Hourly Forecast</h2>
+            </div>
+        </div>
+
+        <div id="hourlyForecast" class="hourly-grid"></div>
+    </section>
+
+    <section class="glass section-card" id="forecastSection" hidden>
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">UPCOMING DAYS</p>
+                <h2>5-Day Forecast</h2>
+            </div>
+        </div>
+
+        <div id="forecastGrid" class="forecast-grid"></div>
+    </section>
+
+    <section class="glass section-card" id="chartSection" hidden>
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">WEATHER ANALYTICS</p>
+                <h2>Temperature Trend</h2>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="temperatureChart"></canvas>
+        </div>
+    </section>
+
+    <section class="glass section-card">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">YOUR SEARCHES</p>
+                <h2>Recent Cities</h2>
+            </div>
+            <button id="clearHistoryBtn" class="clear-btn">Clear</button>
+        </div>
+
+        <div id="historyList" class="history-list">
+            <p class="empty-history">Your searched cities will appear here.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>WeatherPro © 2026 | Powered by Open-Meteo</p>
+        <p>Made with ❤️ using HTML, CSS and JavaScript</p>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+<!-- Live Weather Animation -->
+<div class="weather-scene" id="weatherScene" aria-hidden="true"></div>
